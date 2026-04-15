@@ -1,0 +1,147 @@
+﻿<Window x:Class="MasterPol.PartnerSystem"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система управления партнерами"
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource SecondaryBackground}"
+        Icon="/Images/Мастер пол.png">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" CornerRadius="0,0,20,20">
+            <Border BorderBrush="{StaticResource BorderDefault}" BorderThickness="0,0,0,2">
+                <DockPanel Margin="30,20,30,20">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                        <Image Source="/Images/Мастер пол.png" MaxHeight="60" MaxWidth="200"/>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="20,0,0,0">
+                        <TextBlock Text="Система управления партнерами" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                        <TextBlock Text="Управление данными партнеров: просмотр, добавление, редактирование" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource ActionButtonSmall}" Background="{StaticResource AccentBrushDark}" Width="130" Height="40" Click="HistorySales_Click">
+                            <TextBlock Text="История" FontSize="14"/>
+                        </Button>
+                        <Button Style="{StaticResource ActionButtonSmall}" Background="{StaticResource AccentBrushDark}" Width="130" Height="40" Click="ButtonBack_Click">
+                            <TextBlock Text="Главное меню" FontSize="14"/>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="12" Margin="0,0,10,0">
+                <Grid Margin="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15" Visibility="Collapsed">
+                        <TextBox x:Name="SearchBox" Width="250" ToolTip="Поиск"/>
+                        <Button Style="{StaticResource ActionButtonSmall}" Width="100">🔍 Поиск</Button>
+                        <Button Style="{StaticResource ActionButtonSmall}" Background="#FF9800" Width="100">✖ Сброс</Button>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PartnersGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              SelectionChanged="PartnersGrid_SelectionChanged"
+                              IsReadOnly="True"
+                              AlternatingRowBackground="#F9F6F0"
+                              RowHeight="40"
+                              FontSize="13"
+                              BorderBrush="{StaticResource BorderDefault}"
+                              BorderThickness="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding id}" Width="100" Visibility="Collapsed"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding type_name}" Width="100"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding partner_name}" Width="180"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding legal_address}" Width="600"/>
+                            <DataGridTextColumn Header="ИНН" Binding="{Binding inn}" Width="120"/>
+                            <DataGridTextColumn Header="ФИО директора" Binding="{Binding director_fullname}" Width="220"/>
+                            <DataGridTextColumn Header="Рейтинг" Binding="{Binding rating}" Width="80"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding phone}" Width="180"/>
+                            <DataGridTextColumn Header="Почта" Binding="{Binding email}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="1" Margin="0,10,0,10" FontSize="12" Foreground="{StaticResource TextSecondary}">
+                        <Run Text="Всего партнеров: "/>
+                        <Run x:Name="TotalCountText" Text="0"/>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="10,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="📝 Редактирование партнера" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,15"/>
+
+                        <TextBox x:Name="PartnerID" Visibility="Collapsed"/>
+
+                        <TextBlock Text="Название организации *" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="NameBox"/>
+
+                        <TextBlock Text="Тип партнера *" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <ComboBox x:Name="TypeBox">
+                            <ComboBoxItem Tag="1">ЗАО</ComboBoxItem>
+                            <ComboBoxItem Tag="2">ООО</ComboBoxItem>
+                            <ComboBoxItem Tag="3">ПАО</ComboBoxItem>
+                            <ComboBoxItem Tag="4">ОАО</ComboBoxItem>
+                        </ComboBox>
+
+                        <TextBlock Text="ИНН" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="INNBox" MaxLength="12"/>
+
+                        <TextBlock Text="Телефон" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="PhoneBox"/>
+
+                        <TextBlock Text="Email" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="EmailBox"/>
+
+                        <TextBlock Text="Адрес" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="AddressBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+                        <TextBlock Text="Директор" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="DirectorBox"/>
+
+                        <TextBlock Text="Рейтинг (1-10)" FontWeight="SemiBold" Margin="0,10,0,5"/>
+                        <TextBox x:Name="RatingBox"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,10">
+                            <Button Style="{StaticResource ActionButtonSmall}" Background="#2196F3" Click="AddPartner_Click" Width="100" Height="30">➕ Добавить</Button>
+                            <Button Style="{StaticResource ActionButtonSmall}" Click="UpdatePartner_Click" Width="100" Height="30">💾 Сохранить</Button>
+                            <Button Style="{StaticResource ActionButtonSmall}" Background="#F44336" Click="DeletePartner_Click" Width="100" Height="30">🗑 Удалить</Button>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Button Style="{StaticResource ActionButtonSmall}" Background="#9E9E9E" Click="ClearForm_Click" Width="150" Height="30">🧹 Очистить форму</Button>
+                        </StackPanel>
+
+                        <TextBlock x:Name="StatusText" Text="✓ Готов к работе" FontSize="11" Foreground="{StaticResource AccentBrush}" TextAlignment="Center" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#FEFAF5" BorderBrush="{StaticResource BorderDefault}" BorderThickness="0,1,0,0">
+            <TextBlock Text="© 2026 MasterPol | Все права защищены" FontSize="11" Foreground="#7C6E5E" HorizontalAlignment="Center" Margin="0,12"/>
+        </Border>
+    </Grid>
+</Window>

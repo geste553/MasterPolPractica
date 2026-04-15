@@ -1,0 +1,29 @@
+﻿<Window x:Class="MasterPol.HistorySales"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История продаж"
+        Height="450" Width="800"
+        Background="{StaticResource SecondaryBackground}"
+        Icon="/Images/Мастер пол.png">
+
+    <Grid Margin="12">
+        <Border Background="White" CornerRadius="8" Padding="12" BorderBrush="{StaticResource BorderDefault}" BorderThickness="1">
+            <DataGrid x:Name="HistorySalesGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      AlternatingRowBackground="#F9F6F0"
+                      RowHeight="40"
+                      FontSize="13"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding id}" Width="50" Visibility="Collapsed"/>
+                    <DataGridTextColumn Header="Имя партнера" Binding="{Binding partner_name}" Width="200"/>
+                    <DataGridTextColumn Header="Имя продукта" Binding="{Binding product_name}" Width="200"/>
+                    <DataGridTextColumn Header="Дата продажи" Binding="{Binding sale_date, StringFormat=d}" Width="150"/>
+                    <DataGridTextColumn Header="Количество" Binding="{Binding quantity}" Width="120"/>
+                    <DataGridTextColumn Header="Стоимость" Binding="{Binding total_amount, StringFormat=C}" Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Window>
